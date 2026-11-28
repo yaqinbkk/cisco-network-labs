@@ -10,6 +10,8 @@ Securing the serial link between two Cisco routers with PPP authentication, then
 
 ## Topology and addressing
 
+![Topology](topology.png)
+
 ```
 VPC1, VPC2 -- ASW1 -- Site-A ====(203.0.113.0/30)==== Site-B -- ASW2 -- VPC3, VPC4
  192.168.10.0/24                  PPP, CHAP                         192.168.20.0/24
@@ -86,6 +88,7 @@ PAP also needs `ppp pap sent-username <name> password <password>` on each router
 | [`report.pdf`](report.pdf) | Full lab report |
 | [`configs/`](configs) | Router configurations |
 | [`captures/`](captures) | Wireshark screenshots |
+| [`topology.png`](topology.png) | GNS3 topology with interfaces and addresses |
 
 ## Tools
 
