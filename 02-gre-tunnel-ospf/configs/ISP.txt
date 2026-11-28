@@ -1,0 +1,44 @@
+! ISP (Cisco c7200, IOS 15.2) - GRE tunnel lab
+! Cleaned for publication: unused interfaces and GNS3 defaults removed.
+! Simulated provider: it routes only the public link networks and has NO route to
+! the private LANs (192.168.10.0/24, 192.168.20.0/24). It translates the customer
+! links toward the NAT node so traffic can reach the real Internet.
+!
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname ISP
+!
+ip name-server 8.8.8.8
+!
+interface FastEthernet0/0
+ description To NAT node / Internet
+ ip address dhcp
+ ip nat outside
+ speed auto
+ duplex auto
+!
+interface Serial2/0
+ description Link to Edge-R1 (203.0.113.0/30)
+ ip address 203.0.113.1 255.255.255.252
+ ip nat inside
+ serial restart-delay 0
+!
+interface Serial2/1
+ description Link to Edge-R2 (203.0.113.4/30)
+ ip address 203.0.113.5 255.255.255.252
+ ip nat inside
+ serial restart-delay 0
+!
+! PAT for both customer links (0.0.0.7 covers 203.0.113.0/30 and 203.0.113.4/30)
+ip nat inside source list 1 interface FastEthernet0/0 overload
+ip route 0.0.0.0 0.0.0.0 FastEthernet0/0 dhcp
+access-list 1 permit 203.0.113.0 0.0.0.7
+!
+line con 0
+ exec-timeout 0 0
+ logging synchronous
+line vty 0 4
+ login
+!
+end

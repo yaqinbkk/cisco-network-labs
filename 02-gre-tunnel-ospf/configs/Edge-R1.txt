@@ -1,0 +1,49 @@
+! Edge-R1 (Cisco c7200, IOS 15.2) - GRE tunnel lab
+! Cleaned for publication: unused interfaces and GNS3 defaults removed.
+!
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname Edge-R1
+!
+no ip domain lookup
+!
+! GRE tunnel to Edge-R2 (public addresses on the ISP links)
+interface Tunnel1
+ description GRE tunnel to Edge-R2
+ ip address 10.0.0.1 255.255.255.252
+ tunnel source Serial2/0
+ tunnel destination 203.0.113.6
+!
+interface FastEthernet0/0
+ description LAN-A (192.168.10.0/24)
+ ip address 192.168.10.1 255.255.255.0
+ ip nat inside
+ speed auto
+ duplex auto
+!
+interface Serial2/0
+ description Link to ISP (203.0.113.0/30)
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ serial restart-delay 0
+!
+! OSPF over the tunnel: advertise only the LAN and the tunnel network
+router ospf 1
+ router-id 1.1.1.1
+ passive-interface FastEthernet0/0
+ network 10.0.0.0 0.0.0.3 area 0
+ network 192.168.10.0 0.0.0.255 area 0
+!
+! PAT for the LAN toward the ISP
+ip nat inside source list 1 interface Serial2/0 overload
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+access-list 1 permit 192.168.10.0 0.0.0.255
+!
+line con 0
+ exec-timeout 0 0
+ logging synchronous
+line vty 0 4
+ login
+!
+end

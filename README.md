@@ -9,6 +9,7 @@ Hands-on networking labs built in GNS3 while preparing for network engineering r
 | # | Lab | Topics | Folder |
 |---|---|---|---|
 | 01 | PPP WAN with CHAP authentication | PPP, CHAP vs PAP, OSPF, Wireshark analysis | [`01-ppp-chap-authentication`](01-ppp-chap-authentication) |
+| 02 | GRE tunnel between two sites | GRE, OSPF over a tunnel, NAT/PAT, simulated ISP, Wireshark analysis | [`02-gre-tunnel-ospf`](02-gre-tunnel-ospf) |
 
 ## How each lab is organized
 
