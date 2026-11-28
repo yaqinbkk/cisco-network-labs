@@ -1,0 +1,10 @@
+# Cisco IOS images and virtual disks must never be committed
+*.image
+*.bin
+*.iso
+*.qcow2
+*.vmdk
+*.ova
+# OS files
+Thumbs.db
+.DS_Store
