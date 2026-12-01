@@ -1,0 +1,30 @@
+! Site-A (Cisco 2911) - IPsec site-to-site VPN
+hostname Site-A
+!
+license boot module c2900 technology-package securityk9
+!
+crypto isakmp policy 1
+ encr aes 256
+ authentication pre-share
+ group 5
+crypto isakmp key <REDACTED> address 203.0.113.6
+!
+crypto ipsec transform-set VPN-SET esp-aes 256 esp-sha-hmac
+!
+crypto map VPN-MAP 1 ipsec-isakmp
+ set peer 203.0.113.6
+ set transform-set VPN-SET
+ match address IP-SEC
+!
+interface GigabitEthernet0/0
+ ip address 192.168.10.1 255.255.255.0
+!
+interface Serial0/3/0
+ ip address 203.0.113.2 255.255.255.252
+ clock rate 2000000
+ crypto map VPN-MAP
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+!
+ip access-list extended IP-SEC
+ permit ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255

@@ -1,0 +1,22 @@
+! ISP (Cisco c7200, IOS 15.2) - relevant configuration
+hostname ISP
+!
+interface FastEthernet0/0
+ description to GNS3 NAT cloud (Internet)
+ ip address dhcp
+ ip nat outside
+!
+interface Serial2/0
+ description to Site-A
+ ip address 203.0.113.1 255.255.255.252
+ ip nat inside
+!
+interface Serial2/1
+ description to Site-B
+ ip address 203.0.113.5 255.255.255.252
+ ip nat inside
+!
+ip nat inside source list 1 interface FastEthernet0/0 overload
+ip route 0.0.0.0 0.0.0.0 FastEthernet0/0 dhcp
+!
+access-list 1 permit 203.0.113.0 0.0.0.7
